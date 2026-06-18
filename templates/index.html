@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Guessing Game</title>
+    <style>
+        body {
+            background-color: #1a1a2e;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            text-align: center;
+            background: #16213e;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            width: 400px;
+        }
+        h1 { color: #e94560; }
+        input {
+            padding: 10px;
+            font-size: 18px;
+            border-radius: 8px;
+            border: none;
+            margin: 10px;
+            width: 200px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            background: #e94560;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        button:hover { background: #c73652; }
+        .message { font-size: 20px; margin: 20px; font-weight: bold; }
+        .low { color: #ff6b6b; }
+        .high { color: #ff6b6b; }
+        .correct { color: #6bff6b; }
+        .attempts {
+            background: #0f3460;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-size: 16px;
+        }
+        .new-game {
+            background: #0f3460;
+            margin-top: 10px;
+        }
+        .new-game:hover { background: #1a5276; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Number Guessing Game</h1>
+        <p>I'm thinking of a number between 1 and 100</p>
+
+        <div class="attempts">
+            Attempts: {{ attempts }}
+        </div>
+
+        {% if won %}
+            <p class="message correct">🎉 Correct! You got it in {{ attempts }} attempts!</p>
+            <a href="/new"><button class="new-game">🔄 Play Again</button></a>
+        {% else %}
+            {% if message %}
+                <p class="message {{ msg_class }}">{{ message }}</p>
+            {% endif %}
+            <form method="POST">
+                <input type="number" name="guess" placeholder="Your guess" required>
+                <br>
+                <button type="submit">Guess!</button>
+            </form>
+        {% endif %}
+    </div>
+</body>
+</html>
